@@ -4,6 +4,8 @@ Package: **`@freddiecoleman/dwr-client`**. Repository: **`freddiecoleman/dwr-cli
 
 ## Release policy
 
+To trigger CI, push a change to `main`; a README change is sufficient. A version bump is only needed to publish again after the current version already exists on npm. If the version has never been published, the workflow attempts that version as-is.
+
 `package.json` is the version source of truth. Pushes/merges to `main` run the Node 22/24 validation matrix. When repository variable `NPM_PUBLISH_ENABLED` equals `true`, `publish.yml` builds and tests again on Node 24, packs the tested files, and publishes that exact tarball. Workflow dispatch on `main` defaults to a dry run; uncheck `dry_run` for a real retry after configuration or registry outages. Dry runs can execute while the publication variable is disabled and never publish.
 
 Already-published versions are skipped. A registry outage or authentication error fails the lookup rather than being mistaken for a missing version. Stable versions use `latest`; prereleases use `next`. Version checks reject moving either tag backwards. Publishing runs are serialized and are not canceled midway. Actions are pinned to reviewed commit IDs and Dependabot tracks updates. Only the publication job gets OIDC permission; it does not have repository-write permission.

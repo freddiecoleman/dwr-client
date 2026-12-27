@@ -60,6 +60,6 @@ Tests use synthetic data. In the shared workspace, `node [removed] check` rebuil
 
 ## Publishing
 
-The initial npm release is prepared as `0.2.0`. See [RELEASING.md](./RELEASING.md) for npm setup and release commands. Pushes to `main` validate on Node 22/24; enabled publishing uses the version in `package.json` and skips versions already on npm. Manual workflow runs default to a dry run.
+The initial npm release is prepared as `0.2.0`. A push to `main` always runs CI. When publishing is enabled, an unpublished package version is released automatically; bump the version only when the current version already exists on npm. See [RELEASING.md](./RELEASING.md) for npm setup and release commands. Pushes to `main` validate on Node 22/24; enabled publishing uses the version in `package.json` and skips versions already on npm. Manual workflow runs default to a dry run.
 
 The package currently retains `UNLICENSED`.
