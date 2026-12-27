@@ -4,7 +4,7 @@ Package: **`@freddiecoleman/dwr-client`**. Repository: **`freddiecoleman/dwr-cli
 
 ## Release policy
 
-`package.json` is the version source of truth. Pushes/merges to `main` run the Node 22/24 validation matrix. When repository variable `NPM_PUBLISH_ENABLED` equals `true`, `publish.yml` builds and tests again on Node 24, packs the tested files, and publishes that exact tarball. Workflow dispatch on `main` supports retries after configuration or registry outages.
+`package.json` is the version source of truth. Pushes/merges to `main` run the Node 22/24 validation matrix. When repository variable `NPM_PUBLISH_ENABLED` equals `true`, `publish.yml` builds and tests again on Node 24, packs the tested files, and publishes that exact tarball. Workflow dispatch on `main` defaults to a dry run; uncheck `dry_run` for a real retry after configuration or registry outages. Dry runs can execute while the publication variable is disabled and never publish.
 
 Already-published versions are skipped. A registry outage or authentication error fails the lookup rather than being mistaken for a missing version. Stable versions use `latest`; prereleases use `next`. Version checks reject moving either tag backwards. Publishing runs are serialized and are not canceled midway. Actions are pinned to reviewed commit IDs and Dependabot tracks updates. Only the publication job gets OIDC permission; it does not have repository-write permission.
 
@@ -63,5 +63,7 @@ The existing license is **UNLICENSED**. Making the repository public does not ch
 Use `npm version patch --no-git-tag-version`, `minor`, or `major` according to the change. For a prerelease, use an explicit version such as `npm version 0.3.0-beta.0 --no-git-tag-version`. Update the changelog and merge both manifest and lockfile.
 
 If publication fails before npm accepts the version, fix the cause and rerun **Publish npm** on `main`. If npm already accepted it, the rerun skips it. Never replace an existing version: fix code in a new version. To pause publication while retaining validation, set `NPM_PUBLISH_ENABLED=false`.
+
+To exercise the full release job on GitHub without publishing, run `gh workflow run publish.yml --ref main -f dry_run=true --repo freddiecoleman/dwr-client`.
 
 To inspect the decision without publishing, run `npm run release:plan`. To inspect package contents, run `npm pack --dry-run`. Only `dist`, README, CHANGELOG and package metadata are packed; source maps contain the library's source. Release scripts and tests remain in GitHub.
