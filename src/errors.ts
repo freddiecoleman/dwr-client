@@ -22,9 +22,15 @@ export class DwrRemoteError extends DwrError {
 export class DwrTransportError extends DwrError {
   constructor(
     message: string,
-    readonly status?: number,
+    readonly status: number | null,
     options?: ErrorOptions,
   ) {
     super(message, 'DWR_TRANSPORT', options);
+  }
+}
+
+export class DwrConfigurationError extends DwrError {
+  constructor(message: string, options?: ErrorOptions) {
+    super(message, 'DWR_CONFIGURATION', options);
   }
 }
