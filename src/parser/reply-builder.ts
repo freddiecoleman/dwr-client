@@ -10,13 +10,9 @@ export type DwrReply =
 type Terminal = { kind: 'success'; value: unknown } | { kind: 'remote-error'; error: unknown };
 const handlers = new Map<string, 'success' | 'remote-error' | 'batch-error' | 'session'>([
   ['dwr.engine.remote.handleCallback', 'success'],
-  ['dwr.engine._remoteHandleCallback', 'success'],
   ['dwr.engine.remote.handleException', 'remote-error'],
-  ['dwr.engine._remoteHandleException', 'remote-error'],
   ['dwr.engine.remote.handleBatchException', 'batch-error'],
-  ['dwr.engine._remoteHandleBatchException', 'batch-error'],
   ['dwr.engine.remote.handleNewScriptSession', 'session'],
-  ['dwr.engine._remoteHandleNewScriptSession', 'session'],
 ]);
 export class ReplyBuilder {
   private terminal: Terminal | null = null;

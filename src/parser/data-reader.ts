@@ -3,15 +3,9 @@ import { type Budget, fail, safeKey, safeNumber } from '../protocol.js';
 
 /** Interprets only data expressions, never functions, operators with side effects, or host objects. */
 export class DataReader {
-  constructor(
-    private readonly budget: Budget,
-    private readonly bindings = new Map<string, unknown>(),
-    private readonly parent: DataReader | null = null,
-    private readonly owned = new WeakSet<object>(),
-  ) {}
-  scope(): DataReader {
-    return new DataReader(this.budget, new Map(), this, this.owned);
-  }
+  private readonly bindings = new Map<string, unknown>();
+  private readonly owned = new WeakSet<object>();
+  constructor(private readonly budget: Budget) {}
   declare(name: string, initial: Expression | null | undefined, depth: number): void {
     this.budget.visit(depth);
     safeKey(name);
@@ -69,7 +63,7 @@ export class DataReader {
     const value = this.read(expression, depth + 1);
     if (target.type === 'Identifier') {
       this.lookup(target.name);
-      this.setBinding(target.name, value);
+      this.bindings.set(target.name, value);
       return;
     }
     if (target.type !== 'MemberExpression') fail('Invalid assignment target');
@@ -83,19 +77,7 @@ export class DataReader {
   }
   private lookup(name: string): unknown {
     if (this.bindings.has(name)) return this.bindings.get(name);
-    if (this.parent) return this.parent.lookup(name);
     return fail(`Unknown data reference: ${name}`);
-  }
-  private setBinding(name: string, value: unknown): void {
-    if (this.bindings.has(name)) {
-      this.bindings.set(name, value);
-      return;
-    }
-    if (this.parent) {
-      this.parent.setBinding(name, value);
-      return;
-    }
-    fail(`Unknown data reference: ${name}`);
   }
   private member(node: MemberExpression, depth: number): [Record<string, unknown>, string] {
     if (node.object.type === 'Super') fail('Unsupported super reference');

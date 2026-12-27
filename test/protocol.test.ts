@@ -143,9 +143,9 @@ test('reads inline data and explicit unchanged session state', () => {
   assert.equal(result.none, null);
   assert.equal(result.n, 1.25);
 });
-test('reads references, cycles, legacy callbacks and session updates', () => {
+test('reads references, cycles and session updates', () => {
   const parsed = parseReply(
-    "var s0={};var s1=[];s0.items=s1;s1[0]=s0;dwr.engine._remoteHandleNewScriptSession('new');dwr.engine._remoteHandleCallback('1','0',s0);",
+    "var s0={};var s1=[];s0.items=s1;s1[0]=s0;dwr.engine.remote.handleNewScriptSession('new');dwr.engine.remote.handleCallback('1','0',s0);",
     correlation,
   );
   assert.equal(parsed.kind, 'success');
@@ -154,17 +154,6 @@ test('reads references, cycles, legacy callbacks and session updates', () => {
     assert.equal(v.items[0], v);
   }
   assert.deepEqual(parsed.session, { kind: 'replace', scriptSessionId: 'new' });
-});
-test('data-only IIFE scopes support shadowing and do not leak local bindings', () => {
-  const value = success(
-    "var a=1;var o={};(function(){var a=2;o.n=a;})();dwr.engine.remote.handleCallback('1','0',[a,o]);",
-  );
-  assert.equal(value[0], 1);
-  assert.equal(value[1].n, 2);
-  assert.throws(
-    () => success("(function(){var local=2;})();dwr.engine.remote.handleCallback('1','0',local);"),
-    DwrProtocolError,
-  );
 });
 test('rejects executable code, unsafe keys, correlation mismatch and conflicting terminals', () => {
   for (const text of [
@@ -177,6 +166,8 @@ test('rejects executable code, unsafe keys, correlation mismatch and conflicting
     reply('1') + reply('2'),
     "var s={};s.__proto__={};dwr.engine.remote.handleCallback('1','0',s);",
     'while(true){}',
+    "(function(){dwr.engine.remote.handleCallback('1','0',1);})();",
+    "dwr.engine._remoteHandleCallback('1','0',1);",
     "throw 'different';",
     `${reply('1')};globalThis.changed=true;`,
     `${reply('1')};dwr.engine.remote.handleException('1','0',{});`,

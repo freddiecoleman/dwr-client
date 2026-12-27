@@ -44,17 +44,6 @@ export class StatementReader {
   }
   private call(call: CallExpression, data: DataReader, depth: number): void {
     const callee = call.callee;
-    if (
-      callee.type === 'FunctionExpression' &&
-      !callee.async &&
-      !callee.generator &&
-      !callee.id &&
-      callee.params.length === 0 &&
-      call.arguments.length === 0
-    ) {
-      this.read(callee.body.body, data.scope(), depth + 1);
-      return;
-    }
     const name = this.path(callee as Expression, depth + 1);
     const args = call.arguments.map((arg) =>
       arg.type === 'SpreadElement' ? fail('Spreads are unsupported') : data.read(arg, depth + 1),
