@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+Clarify that pushes to main trigger CI and only already-published versions need a version bump for another release.
+
 ## 0.2.0
 
 Initial release of `@freddiecoleman/dwr-client`.
