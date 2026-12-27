@@ -37,6 +37,10 @@ jobs:
       - name: Install the verified npm CLI with OIDC support
         run: npm install --global npm@12.2.3 --ignore-scripts
       - run: npm ci
+      - name: Check public repository content
+        run: npm run check:publication -- --require-policy
+        env:
+          PUBLICATION_BLOCKLIST: ${{ secrets.PUBLICATION_BLOCKLIST }}
       - name: Determine release from package.json and registry
         id: plan
         run: npm run release:plan
@@ -49,6 +53,12 @@ jobs:
         env:
           VERSION: ${{ steps.plan.outputs.version }}
           TAG: ${{ steps.plan.outputs.tag }}
+      - name: Check the exact publication artifact
+        if: steps.plan.outputs.publish == 'true'
+        run: npm run check:publication -- --require-policy --archive "$RUNNER_TEMP/freddiecoleman-dwr-client-${VERSION}.tgz"
+        env:
+          PUBLICATION_BLOCKLIST: ${{ secrets.PUBLICATION_BLOCKLIST }}
+          VERSION: ${{ steps.plan.outputs.version }}
       - name: Publish with npm trusted publishing
         if: steps.plan.outputs.publish == 'true' && inputs.dry_run != true
         run: npm publish "$RUNNER_TEMP/freddiecoleman-dwr-client-${VERSION}.tgz" --ignore-scripts --access public --tag "$TAG" --provenance

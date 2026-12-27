@@ -1,6 +1,6 @@
 # DWR client
 
-TypeScript client for the DWR plain-call protocol used by the [removed] [removed]. Package: `@freddiecoleman/dwr-client`. Requires Node 22.13+; ESM only.
+TypeScript client for DWR plain-call APIs. Package: `@freddiecoleman/dwr-client`. Requires Node 22.13+; ESM only.
 
 ## Usage
 
@@ -13,9 +13,9 @@ const client = createDwrClient({
 });
 
 const result = await client.call({
-  script: 'DocumentManager',
+  script: 'Records',
   method: 'search',
-  args: [{ query: '[removed]', start: 0, limit: 25 }],
+  args: [{ query: 'example', start: 0, limit: 25 }],
 }, callPolicy({ kind: 'read-only', retries: 2 }));
 ```
 
@@ -30,7 +30,7 @@ Configuration is validated with Zod and resolved into readonly settings. Unknown
 - `http`: headers and operation timeout (30 seconds by default).
 - `limits`: request/response sizes and parser limits (16 MiB per request/response by default).
 
-The optional second argument to `createDwrClient` supplies runtime dependencies: `fetch`, `beforeAttempt(signal)` for request pacing, and `observeResponse` for diagnostics. `beforeAttempt` runs on retries too. Cookie handling belongs to the application; [removed] uses `fetch-cookie` and `tough-cookie`.
+The optional second argument to `createDwrClient` supplies runtime dependencies: `fetch`, `beforeAttempt(signal)` for request pacing, and `observeResponse` for diagnostics. `beforeAttempt` runs on retries too. Cookie handling belongs to the application.
 
 Pass cancellation through `callPolicy({ kind: 'once', signal })` or a read-only policy. The deadline covers queueing, session initialization, hooks, retries and response streaming. Redirects are rejected.
 
@@ -38,7 +38,7 @@ Errors have stable codes: `DwrConfigurationError`, `DwrProtocolError`, `DwrRemot
 
 ## Protocol scope
 
-The implementation is driven by the [removed] integration, verified against its DWR `3.0.0.116.rc1` deployment:
+Supported plain-call protocol forms:
 
 - One method per plain-call POST.
 - Strings, numbers, booleans, nulls, dates, arrays and plain objects, including shared references.
@@ -56,7 +56,7 @@ npm run check
 npm pack
 ```
 
-Tests use synthetic data. In the shared workspace, `node [removed] check` rebuilds the bundled dependency and runs both packages' checks, including the [removed] HTTP/CLI integration test.
+Tests use synthetic data and example endpoints. The repository and package contain only generic protocol code and documentation.
 
 ## Publishing
 

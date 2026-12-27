@@ -50,14 +50,14 @@ test('retry policies are explicit and validated', () => {
   assert.throws(() => callPolicy({ kind: 'read-only', retries: Infinity }), DwrConfigurationError);
 });
 test('serializes escaped strings, dates, metadata and cyclic/shared references', () => {
-  const o: any = { text: '[removed]\n&=+', date: new Date(0), status: [1, 2], empty: null };
+  const o: any = { text: 'café 🧪\n&=+', date: new Date(0), status: [1, 2], empty: null };
   o.self = o;
   o.alias = o.status;
   const body = serializeCall(
     { script: 'Service', method: 'search', args: [o] },
     { batchId: '1', session },
   );
-  assert.match(body, /string:%E1%83/);
+  assert.match(body, /string:caf%C3%A9/);
   assert.match(body, /%0A%26%3D%2B/);
   assert.match(body, /date:0/);
   assert.match(body, /reference:c0-param0/);
@@ -133,12 +133,12 @@ test('metadata injection fails at the boundary', () => {
 });
 test('reads inline data and explicit unchanged session state', () => {
   const parsed = parseReply(
-    reply('{text:"[removed]",date:new Date(-1),none:null,bool:true,n:1.25}'),
+    reply('{text:"café 🧪",date:new Date(-1),none:null,bool:true,n:1.25}'),
     correlation,
   );
   assert.deepEqual(parsed.session, { kind: 'unchanged' });
-  const result = success(reply('{text:"[removed]",date:new Date(-1),none:null,n:1.25}'));
-  assert.equal(result.text, '[removed]');
+  const result = success(reply('{text:"café 🧪",date:new Date(-1),none:null,n:1.25}'));
+  assert.equal(result.text, 'café 🧪');
   assert.equal(result.date.getTime(), -1);
   assert.equal(result.none, null);
   assert.equal(result.n, 1.25);

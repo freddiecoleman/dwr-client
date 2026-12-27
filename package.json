@@ -1,6 +1,6 @@
 {
   "name": "@freddiecoleman/dwr-client",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "type": "module",
   "description": "Reusable DWR plain-call client",
   "license": "UNLICENSED",
@@ -26,7 +26,8 @@
     "prepack": "npm run build",
     "lint": "biome check src test scripts",
     "format": "biome check --write src test scripts",
-    "release:plan": "node scripts/release-plan.mjs"
+    "release:plan": "node scripts/release-plan.mjs",
+    "check:publication": "node scripts/check-publication.mjs"
   },
   "dependencies": {
     "acorn": "^8.19.2",
@@ -39,6 +40,7 @@
     "@types/estree": "^1.0.11",
     "@types/node": "^22.20.8",
     "semver": "^7.8.6",
+    "tar": "^8.2.2",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   },

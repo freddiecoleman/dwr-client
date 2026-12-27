@@ -1,9 +1,9 @@
 # Contributing
 
-Use Node 22.13+ and `npm ci`, then `npm run check`. Run `npm run format` before committing. Add regression fixtures for protocol or schema changes; all committed records must be synthetic. Never commit copied cookies, session IDs, API credentials, or live applicant data.
+Use Node 22.13+ and `npm ci`, then `npm run check`. Run `npm run format` before committing.
 
-Use runtime validation at network boundaries. Keep protocol logic in the DWR package and service-specific behavior in the [removed] package. Do not evaluate DWR response code. New protocol features need a documented compatibility example and rejection tests for unsupported forms.
+This is a public, generic DWR library. Keep consuming applications, customer identities, deployment details, private repository names and local workspace paths out of code, documentation, examples, commit messages and release notes. Use synthetic fixtures and reserved example endpoints only. Never commit copied cookies, session IDs, API credentials or live response data.
 
-The [removed] repository uses a committed vendor tarball during local development. Rebuild it with the parent `dev.mjs refresh` after changing DWR. Its CLI integration tests use a local HTTP server: `npm run test:e2e`. Government service calls must be opt-in, bounded, and outside CI.
+Use runtime validation at network boundaries. Do not evaluate response code. Protocol changes need focused tests for accepted forms and rejected instructions.
 
-Before a public release: select a license and npm scope, review dependency licenses, set repository metadata, replace the local DWR dependency with a published version, and remove `private: true`. Verify packed artifacts in a clean consumer. No publication is automated by CI.
+Before publication, run the repository and exact-tarball checks with the private publication policy configured. The release workflow requires that policy; it must not publish if the policy is missing or a check fails. Do not add the private policy itself to this repository.
