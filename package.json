@@ -1,7 +1,6 @@
 {
-  "name": "[removed]/client",
-  "version": "0.2.0-dev.0",
-  "private": true,
+  "name": "@freddiecoleman/dwr-client",
+  "version": "0.2.0",
   "type": "module",
   "description": "Reusable DWR plain-call client",
   "license": "UNLICENSED",
@@ -22,11 +21,12 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
-    "test": "node --import tsx --test test/*.test.ts",
+    "test": "node --import tsx --test test/*.test.ts test/*.test.mjs",
     "check": "npm run lint && npm run typecheck && npm run build && npm test",
     "prepack": "npm run build",
-    "lint": "biome check src test",
-    "format": "biome check --write src test"
+    "lint": "biome check src test scripts",
+    "format": "biome check --write src test scripts",
+    "release:plan": "node scripts/release-plan.mjs"
   },
   "dependencies": {
     "acorn": "^8.19.2",
@@ -38,7 +38,20 @@
     "@biomejs/biome": "^2.6.12",
     "@types/estree": "^1.0.11",
     "@types/node": "^22.20.8",
+    "semver": "^7.8.6",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/freddiecoleman/dwr-client.git"
+  },
+  "homepage": "https://github.com/freddiecoleman/dwr-client#readme",
+  "bugs": {
+    "url": "https://github.com/freddiecoleman/dwr-client/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

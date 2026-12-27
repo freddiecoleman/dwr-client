@@ -1,6 +1,6 @@
 # DWR plain-call client
 
-Reusable, Node-first TypeScript client for the verified DWR plain-call subset. Local development package: `[removed]/client`, version `0.2.0-dev.0`. Requires Node 22.13+; ESM only. Not published.
+Reusable, Node-first TypeScript client for the verified DWR plain-call subset. Package: `@freddiecoleman/dwr-client`, version `0.2.0`. Requires Node 22.13+; ESM only. The initial npm publication is prepared; see [RELEASING.md](./RELEASING.md).
 
 ## Install and check locally
 
@@ -15,7 +15,7 @@ From the parent deliverables directory, `node dev.mjs setup` builds this reposit
 ## Usage
 
 ```ts
-import { createDwrClient, callPolicy } from '[removed]/client';
+import { createDwrClient, callPolicy } from '@freddiecoleman/dwr-client';
 
 const client = createDwrClient({
   endpoint: 'https://example.com/application/dwr',
@@ -106,4 +106,6 @@ npm run format
 npm run check
 ```
 
-CI checks Node 22 and 24, builds declarations, and packs the package. Dependency updates are configured. Tests cover serialization, parsing, rejection of unsupported code, session rotation, retries, limits, and cancellation. The package is deliberately `private: true` and `UNLICENSED` while local: select the final scope/license, review the supported matrix, and remove the private flag before any public release. Nothing requires publishing for local use.
+CI checks Node 22 and 24, builds declarations, and inspects the packed package. Dependency updates are configured. Tests cover serialization, parsing, rejection of unsupported code, session rotation, retries, limits, cancellation, and release planning.
+
+Pushes to `main` run validation and the version-aware npm workflow. Publication remains disabled until npm trusted publishing is configured and `NPM_PUBLISH_ENABLED=true`; no npm secret is required for normal releases. See [RELEASING.md](./RELEASING.md) for first-publication steps, version bumps, retry behavior, and the existing UNLICENSED status.

@@ -1,0 +1,63 @@
+name: Publish npm
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: npm-publish-main
+  cancel-in-progress: false
+jobs:
+  validate:
+    uses: ./.github/workflows/ci.yml
+  publish:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && vars.NPM_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Install the verified npm CLI with OIDC support
+        run: npm install --global npm@12.2.3 --ignore-scripts
+      - run: npm ci
+      - name: Determine release from package.json and registry
+        id: plan
+        run: npm run release:plan
+      - name: Build and verify the exact package to publish
+        if: steps.plan.outputs.publish == 'true'
+        run: |
+          npm run check
+          npm pack --pack-destination "$RUNNER_TEMP"
+          npm publish "$RUNNER_TEMP/freddiecoleman-dwr-client-${VERSION}.tgz" --dry-run --ignore-scripts --access public --tag "$TAG"
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+          TAG: ${{ steps.plan.outputs.tag }}
+      - name: Publish with npm trusted publishing
+        if: steps.plan.outputs.publish == 'true'
+        run: npm publish "$RUNNER_TEMP/freddiecoleman-dwr-client-${VERSION}.tgz" --ignore-scripts --access public --tag "$TAG" --provenance
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+          TAG: ${{ steps.plan.outputs.tag }}
+      - name: Report outcome
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+          PUBLISH: ${{ steps.plan.outputs.publish }}
+          TAG: ${{ steps.plan.outputs.tag }}
+        run: |
+          if [ "$PUBLISH" = "true" ]; then
+            echo "Published @freddiecoleman/dwr-client@$VERSION with tag $TAG." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Version $VERSION already exists on npm; no publication needed." >> "$GITHUB_STEP_SUMMARY"
+          fi
