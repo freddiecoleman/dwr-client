@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+License the package under MIT and include the license in the published artifact.
+
 ## 0.2.2
 
 Remove application-specific documentation and examples. Add required repository and packed-artifact publication checks.

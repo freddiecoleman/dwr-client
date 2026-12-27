@@ -62,4 +62,4 @@ Tests use synthetic data and example endpoints. The repository and package conta
 
 Install the published package with `npm install @freddiecoleman/dwr-client`. A push to `main` always runs CI. When publishing is enabled, an unpublished package version is released automatically; bump the version only when the current version already exists on npm. See [RELEASING.md](./RELEASING.md) for npm setup and release commands. Pushes to `main` validate on Node 22/24; enabled publishing uses the version in `package.json` and skips versions already on npm. Manual workflow runs default to a dry run.
 
-The package currently retains `UNLICENSED`.
+Licensed under the [MIT License](./LICENSE). Contributions are welcome; see [CONTRIBUTING.md](./CONTRIBUTING.md).

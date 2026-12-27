@@ -33,4 +33,4 @@ Repository variable `NPM_PUBLISH_ENABLED` controls publication; set it to false 
 
 If npm accepts a release, do not attempt to replace that version. Make a new patch release. If publication fails before acceptance, fix the cause and rerun the workflow with dry_run disabled. A dry run never publishes.
 
-The package currently retains UNLICENSED.
+The package is licensed under MIT; include LICENSE in every release.
